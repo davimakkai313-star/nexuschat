@@ -1,0 +1,31 @@
+NEXUS CHAT — VOZ EM TEMPO REAL
+
+ARQUIVOS
+- Nexus-Chat-com-voz.html: interface do Nexus Chat com chamadas de voz WebRTC.
+- Nexus-Chat-voz-servidor/: servidor WebSocket de sinalização.
+
+TESTE NO MESMO COMPUTADOR (WINDOWS)
+1. Instale Node.js 18 ou superior.
+2. Abra a pasta Nexus-Chat-voz-servidor.
+3. Na barra de endereço do Explorador, digite cmd e pressione Enter.
+4. Execute: npm install
+5. Execute: npm start
+6. Deixe a janela do CMD aberta.
+7. Abra Nexus-Chat-com-voz.html no navegador.
+8. Entre em um canal de voz e clique em Entrar na sala de voz.
+9. Permita o uso do microfone.
+
+O endereço padrão já está como ws://localhost:3001.
+
+PARA DUAS OU MAIS PESSOAS PELA INTERNET
+- O servidor de sinalização precisa ficar hospedado em um serviço que aceite Node.js e WebSocket.
+- Configure HTTPS/WSS no domínio público (por exemplo, wss://voz.seudominio.com).
+- Em cada navegador, no canal de voz, troque o endereço ws://localhost:3001 pelo endereço wss:// público e clique em Salvar endereço.
+- Para redes restritivas/NAT, pode ser necessário configurar um servidor TURN (credenciais próprias) além do STUN público usado como padrão.
+- Em hospedagem HTTPS, use sempre WSS; navegadores bloqueiam WebSocket inseguro em páginas HTTPS.
+
+LIMITAÇÕES IMPORTANTES
+- Este é um protótipo de voz WebRTC em malha (peer-to-peer), adequado para testes e salas pequenas; não é uma arquitetura de áudio escalável para grandes servidores.
+- O servidor incluso faz sinalização, não retransmite áudio.
+- A sala de voz usa os dados locais do protótipo. Contas, lista de membros e perfis ainda não são sincronizados por um backend de chat.
+- Para produção, implemente autenticação, autorização por servidor/canal, TURN privado, limites de sala, moderação e infraestrutura de mídia (SFU como LiveKit/mediasoup).

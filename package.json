@@ -1,0 +1,10 @@
+{
+  "name": "nexus-chat-voice-signaling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor WebSocket de sinalização WebRTC para o Nexus Chat",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.3" }
+}
